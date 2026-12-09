@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>GB STUDY — Student Login</title>
+  <meta name="description" content="Sign in with your PW mobile number to access GB STUDY lectures, notes, and tests."/>
+  <link rel="icon" href="/assets/aistudio/GB_STUDY_84f9063c.jpeg"/>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #09090b;
+      --card: #ffffff;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --border: #e4e4e7;
+      --input-bg: #fafafa;
+      --accent: #5a4bda;
+      --accent-hover: #4c3ec7;
+    }
+    html.dark {
+      --bg: #09090b;
+      --fg: #fafafa;
+      --card: #11131a;
+      --muted: #18181b;
+      --muted-fg: #a1a1aa;
+      --border: #27272a;
+      --input-bg: #181b25;
+      --accent: #5a4bda;
+      --accent-hover: #6c5ce7;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 50% 0%, rgba(90, 75, 218, 0.14), transparent 55%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 19, 26, 0.6);
+      backdrop-filter: blur(10px);
+    }
+    html:not(.dark) .topbar {
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .theme-btn:hover { background: var(--muted); }
+    .main-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .card-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .card-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(90, 75, 218, 0.22);
+      background: #000;
+    }
+    .card-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .card-sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted-fg);
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-fg);
+      margin-bottom: 8px;
+    }
+    .phone-row {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--input-bg);
+      margin-bottom: 14px;
+    }
+    .phone-row:focus-within, .otp-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+    .country-code {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      border-right: 1px solid var(--border);
+      color: var(--muted-fg);
+      display: flex;
+      align-items: center;
+      user-select: none;
+    }
+    .phone-input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 12px 14px;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      min-width: 0;
+    }
+    .phone-input:focus { outline: none; }
+    .otp-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--input-bg);
+      padding: 12px 14px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 11px;
+      border: 0;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-verify { background: #16a34a; }
+    .btn-verify:hover:not(:disabled) { background: #15803d; }
+    .step2-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .link-btn {
+      background: transparent;
+      border: 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    .link-btn:disabled { opacity: 0.5; cursor: not-allowed; text-decoration: none; }
+    .resend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .msg-box {
+      margin-top: 14px;
+      min-height: 20px;
+      font-size: 13px;
+      text-align: center;
+      border-radius: 9px;
+      padding: 0;
+    }
+    .msg-box.active { padding: 9px 12px; }
+    .msg-err { background: rgba(220, 38, 38, 0.14); color: #f87171; border: 1px solid rgba(220, 38, 38, 0.35); }
+    .msg-ok { background: rgba(22, 163, 74, 0.14); color: #4ade80; border: 1px solid rgba(22, 163, 74, 0.35); }
+    .msg-info { background: rgba(90, 75, 218, 0.14); color: #a5b4fc; border: 1px solid rgba(90, 75, 218, 0.35); }
+    html:not(.dark) .msg-err { color: #b91c1c; }
+    html:not(.dark) .msg-ok { color: #15803d; }
+    html:not(.dark) .msg-info { color: #4338ca; }
+    .hidden { display: none; }
+    .footer-links {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted-fg);
+    }
+    .footer-links a:hover { color: var(--fg); text-decoration: underline; }
+    .powered {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted-fg);
+    }
+  </style>
+  <script>
+    (function(){
+      try {
+        if (!localStorage.getItem('GB_THEME_V2')) {
+          localStorage.setItem('GB_THEME_V2', '1');
+          var cur = localStorage.getItem('USER_THEME');
+          if (!cur || cur === 'SYSTEM') {
+            localStorage.setItem('USER_THEME', 'DARK');
+            localStorage.setItem('GB_THEME', 'dark');
+          }
+        }
+        var t = localStorage.getItem('USER_THEME') || localStorage.getItem('GB_THEME');
+        var dark = !t || t === 'DARK' || t === 'dark' || (t === 'SYSTEM' && (!window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches));
+        if (dark) document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+      } catch(e) { document.documentElement.classList.add('dark'); }
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><img src="/assets/aistudio/GB_STUDY_84f9063c.jpeg" alt="GB STUDY logo" width="40" height="40"/></div>
+      <span>GB STUDY</span>
+    </div>
+    <button type="button" id="gb-login-theme" class="theme-btn" aria-label="Toggle theme">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+    </button>
+  </header>
+
+  <main class="main-wrap">
+    <section class="card" aria-label="Student Sign In">
+      <div class="card-header">
+        <div class="card-logo"><img src="/assets/aistudio/GB_STUDY_84f9063c.jpeg" alt="GB STUDY" width="68" height="68"/></div>
+        <h1 class="card-title">Welcome to GB STUDY</h1>
+        <p class="card-sub">Sign in with your PW registered mobile number to unlock Batches, Live &amp; Recorded Lectures, Notes PDFs &amp; Tests.</p>
+      </div>
+
+      <form id="gb-login-step1" autocomplete="on">
+        <label for="gb-login-phone" class="field-label">Mobile Number</label>
+        <div class="phone-row">
+          <span class="country-code">+91</span>
+          <input id="gb-login-phone" name="phoneNumber" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="Enter 10-digit mobile number" class="phone-input" required autofocus/>
+        </div>
+        <button id="gb-send-otp-btn" type="submit" class="btn-primary">Send OTP</button>
+      </form>
+
+      <form id="gb-login-step2" class="hidden" autocomplete="one-time-code">
+        <div class="step2-meta">
+          <span>OTP sent to <strong id="gb-phone-display">+91</strong></span>
+          <button id="gb-change-phone-btn" type="button" class="link-btn">Change number</button>
+        </div>
+        <label id="gb-otp-label" for="gb-login-otp" class="field-label">Enter OTP</label>
+        <input id="gb-login-otp" name="otp" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="••••••" class="otp-input" required/>
+        <button id="gb-verify-otp-btn" type="submit" class="btn-primary btn-verify">Verify &amp; Enter</button>
+        <div class="resend-row">
+          <button id="gb-resend-sms-btn" type="button" class="link-btn">Resend SMS OTP</button>
+          <button id="gb-resend-wa-btn" type="button" class="link-btn">WhatsApp / App OTP</button>
+        </div>
+      </form>
+
+      <div id="gb-login-msg" class="msg-box" role="status" aria-live="polite"></div>
+
+      <div class="footer-links">
+        <a href="https://t.me/GBFreestudy" target="_blank" rel="noopener noreferrer">Join Telegram</a>
+        <span>•</span>
+        <a href="https://t.me/sarvottamji" target="_blank" rel="noopener noreferrer">Contact Support</a>
+      </div>
+      <div class="powered">POWERED BY GB STUDY</div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      var REDIRECT_TO = (function(){
+        try {
+          var p = new URLSearchParams(window.location.search).get('redirect') || '';
+          if (p.startsWith('/') && !p.startsWith('//')) return p;
+        } catch(e) {}
+        return "/study/batches";
+      })();
+      var step1 = document.getElementById('gb-login-step1');
+      var step2 = document.getElementById('gb-login-step2');
+      var phoneInput = document.getElementById('gb-login-phone');
+      var otpInput = document.getElementById('gb-login-otp');
+      var otpLabel = document.getElementById('gb-otp-label');
+      var sendBtn = document.getElementById('gb-send-otp-btn');
+      var verifyBtn = document.getElementById('gb-verify-otp-btn');
+      var changeBtn = document.getElementById('gb-change-phone-btn');
+      var resendSmsBtn = document.getElementById('gb-resend-sms-btn');
+      var resendWaBtn = document.getElementById('gb-resend-wa-btn');
+      var phoneDisplay = document.getElementById('gb-phone-display');
+      var msgBox = document.getElementById('gb-login-msg');
+      var themeBtn = document.getElementById('gb-login-theme');
+      var currentPhone = '';
+      var expectedOtpLen = 6;
+      var inFlight = false;
+      var cooldownLeft = 0;
+      var cooldownTimer = null;
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function(){
+          var isDark = document.documentElement.classList.contains('dark');
+          if (isDark) {
+            document.documentElement.classList.remove('dark');
+            try { localStorage.setItem('USER_THEME', 'LIGHT'); localStorage.setItem('GB_THEME', 'light'); } catch(e) {}
+          } else {
+            document.documentElement.classList.add('dark');
+            try { localStorage.setItem('USER_THEME', 'DARK'); localStorage.setItem('GB_THEME', 'dark'); } catch(e) {}
+          }
+        });
+      }
+
+      function setMsg(text, kind) {
+        if (!text) {
+          msgBox.textContent = '';
+          msgBox.className = 'msg-box';
+          return;
+        }
+        msgBox.textContent = text;
+        msgBox.className = 'msg-box active ' + (kind === 'ok' ? 'msg-ok' : kind === 'info' ? 'msg-info' : 'msg-err');
+      }
+
+      function applyOtpMeta(payload) {
+        var len = Number(payload && payload.codeLength);
+        if (!len || len < 4 || len > 8) {
+          len = payload && payload.otpFlow === 'app' ? 4 : 6;
+        }
+        expectedOtpLen = len;
+        if (otpLabel) otpLabel.textContent = 'Enter ' + len + '-Digit OTP';
+        otpInput.placeholder = '•'.repeat(len);
+      }
+
+      async function readAuthJson(res) {
+        var raw = '';
+        try { raw = await res.text(); } catch(e) {}
+        try {
+          var parsed = raw ? JSON.parse(raw) : {};
+          if (parsed && typeof parsed === 'object') return parsed;
+        } catch(e) {}
+        return { success: false, message: res.status >= 500 ? 'Server error (' + res.status + '). Please try again.' : 'Unexpected server response.' };
+      }
+
+      function startCooldown(sec) {
+        cooldownLeft = sec || 30;
+        clearInterval(cooldownTimer);
+        function updateLabels() {
+          if (cooldownLeft > 0) {
+            resendSmsBtn.disabled = true;
+            resendWaBtn.disabled = true;
+            resendSmsBtn.textContent = 'Resend SMS (' + cooldownLeft + 's)';
+            resendWaBtn.textContent = 'WhatsApp / App (' + cooldownLeft + 's)';
+          } else {
+            resendSmsBtn.disabled = false;
+            resendWaBtn.disabled = false;
+            resendSmsBtn.textContent = 'Resend SMS OTP';
+            resendWaBtn.textContent = 'WhatsApp / App OTP';
+            clearInterval(cooldownTimer);
+          }
+        }
+        updateLabels();
+        cooldownTimer = setInterval(function(){
+          cooldownLeft = Math.max(0, cooldownLeft - 1);
+          updateLabels();
+        }, 1000);
+      }
+
+      function normalizePhone(raw) {
+        return String(raw || '').replace(/\D/g, '').slice(-10);
+      }
+
+      step1.addEventListener('submit', async function(e){
+        e.preventDefault();
+        if (inFlight) return;
+        var ph = normalizePhone(phoneInput.value);
+        if (!/^[6-9]\d{9}$/.test(ph)) {
+          setMsg('Please enter a valid 10-digit Indian mobile number.', 'err');
+          phoneInput.focus();
+          return;
+        }
+        inFlight = true;
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Sending OTP...';
+        setMsg('Sending OTP to +91 ' + ph + '...', 'info');
+        try {
+          var r = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ phoneNumber: ph, smsType: 0 })
+          });
+          var j = await readAuthJson(r);
+          if (!r.ok || !j.success) {
+            throw new Error(j.message || 'Unable to send OTP. Please check your number.');
+          }
+          currentPhone = ph;
+          applyOtpMeta(j);
+          phoneDisplay.textContent = '+91 ' + ph;
+          step1.classList.add('hidden');
+          step2.classList.remove('hidden');
+          var flowHint = j.otpFlow === 'app'
+            ? 'Check your PW App / WhatsApp or SMS for your ' + expectedOtpLen + '-digit OTP.'
+            : (j.message || 'OTP sent! Check your mobile messages.');
+          setMsg(flowHint, 'ok');
+          startCooldown(30);
+          otpInput.value = '';
+          otpInput.focus();
+        } catch(err) {
+          setMsg((err && err.message) || 'Failed to send OTP.', 'err');
+        } finally {
+          inFlight = false;
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Send OTP';
+        }
+      });
+
+      changeBtn.addEventListener('click', function(){
+        if (inFlight) return;
+        clearInterval(cooldownTimer);
+        step2.classList.add('hidden');
+        step1.classList.remove('hidden');
+        setMsg('', '');
+        phoneInput.focus();
+      });
+
+      async function handleResend(smsType) {
+        if (!currentPhone || cooldownLeft > 0 || inFlight) return;
+        inFlight = true;
+        resendSmsBtn.disabled = true;
+        resendWaBtn.disabled = true;
+        setMsg(smsType === 1 ? 'Sending WhatsApp / App OTP...' : 'Resending SMS OTP...', 'info');
+        try {
+          var r = await fetch('/api/auth/resend-otp?smsType=' + smsType, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ phoneNumber: currentPhone })
+          });
+          var j = await readAuthJson(r);
+          if (!r.ok || !j.success) {
+            throw new Error(j.message || 'Failed to resend OTP');
+          }
+          applyOtpMeta(j);
+          setMsg(j.message || 'OTP resent successfully!', 'ok');
+          startCooldown(30);
+        } catch(err) {
+          resendSmsBtn.disabled = false;
+          resendWaBtn.disabled = false;
+          setMsg((err && err.message) || 'Unable to resend OTP.', 'err');
+        } finally {
+          inFlight = false;
+        }
+      }
+
+      resendSmsBtn.addEventListener('click', function(){ handleResend(0); });
+      resendWaBtn.addEventListener('click', function(){ handleResend(1); });
+
+      step2.addEventListener('submit', async function(e){
+        e.preventDefault();
+        if (inFlight) return;
+        var otp = String(otpInput.value || '').replace(/\D/g, '').trim();
+        if (otp.length < 4) {
+          setMsg('Please enter the OTP received on your number.', 'err');
+          otpInput.focus();
+          return;
+        }
+        inFlight = true;
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = 'Verifying...';
+        setMsg('Verifying OTP...', 'info');
+        try {
+          var r = await fetch('/api/auth/verify-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ phoneNumber: currentPhone, otp: otp })
+          });
+          var j = await readAuthJson(r);
+          if (!r.ok || !j.success) {
+            throw new Error(j.message || 'Incorrect or expired OTP.');
+          }
+          if (j.user) {
+            try { localStorage.setItem('USER_DATA', JSON.stringify(j.user)); } catch(ex) {}
+          }
+          setMsg('Login successful! Entering ' + "GB STUDY" + '...', 'ok');
+          setTimeout(function(){ window.location.replace(REDIRECT_TO); }, 250);
+        } catch(err) {
+          setMsg((err && err.message) || 'Verification failed.', 'err');
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Verify & Enter';
+        } finally {
+          inFlight = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
